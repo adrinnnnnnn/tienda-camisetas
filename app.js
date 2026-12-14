@@ -5,6 +5,7 @@ var session = require('express-session');
 
 var indexRouter = require('./routes/index');
 var camisetasRouter = require('./routes/camisetas');
+var authRouter = require('./routes/auth');
 
 var app = express();
 
@@ -26,6 +27,7 @@ app.use(session({
 
 app.use('/', indexRouter);
 app.use('/', camisetasRouter);
+app.use('/', authRouter);
 
 // 404: ninguna ruta ha respondido (va después de todas las rutas)
 app.use(function(req, res) {

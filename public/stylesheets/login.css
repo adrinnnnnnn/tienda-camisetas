@@ -1,0 +1,36 @@
+/* Formulario de acceso del administrador */
+.login {
+  max-width: 25rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.login-form label {
+  font-size: 0.9rem;
+}
+
+.login-form input {
+  padding: 0.5rem;
+  margin-bottom: 0.75rem;
+  font: inherit;
+  background-color: var(--background-color-card);
+  border: 1px solid var(--text-color-soft);
+  border-radius: var(--border-radius);
+}
+
+.login-form input:focus {
+  outline: 2px solid var(--background-color-dark);
+}
+
+/* HU11: aviso de credenciales incorrectas */
+.login-error {
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px dashed var(--text-color-soft);
+  border-radius: var(--border-radius);
+  background-color: var(--background-color-card);
+}
