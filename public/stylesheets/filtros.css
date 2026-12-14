@@ -1,0 +1,22 @@
+/* Filtro de color del listado por estilo */
+.filtro {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.filtro select {
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  background-color: var(--background-color-card);
+  color: var(--text-color-default);
+  border: 1px solid var(--text-color-soft);
+  border-radius: var(--border-radius);
+  text-transform: capitalize;
+}
+
+/* Con JavaScript el botón no hace falta, pero se deja por si está desactivado */
+.filtro .boton {
+  margin-top: 0;
+}
