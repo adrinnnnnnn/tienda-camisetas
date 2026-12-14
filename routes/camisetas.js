@@ -6,9 +6,14 @@ var db = require('../data/jsonStoreSyncCamisetas');
 router.get('/estilo/:estilo', function(req, res, next) {
   var estilo = req.params.estilo;
 
-  // Si el estilo no existe, pasamos al 404
+  // HU9: si el estilo no existe, mensaje de error claro
   if (!db.getDistinct('estilo').has(estilo)) {
-    return next();
+    return res.status(404).render('error', {
+      titulo: 'Estilo no encontrado',
+      mensaje: 'El estilo "' + estilo + '" no existe. Prueba con casual, deportiva, vintage o urbana.',
+      pagina: '',
+      admin: req.session.admin
+    });
   }
 
   var camisetasDelEstilo = db.getByEstilo(estilo);
@@ -42,9 +47,14 @@ router.get('/estilo/:estilo', function(req, res, next) {
 router.get('/camiseta/:id', function(req, res, next) {
   var camiseta = db.getById(req.params.id);
 
-  // Si la camiseta no existe, pasamos al 404
+  // HU9: si la camiseta no existe, mensaje de error claro
   if (camiseta === null) {
-    return next();
+    return res.status(404).render('error', {
+      titulo: 'Camiseta no encontrada',
+      mensaje: 'La camiseta que buscas no existe o ya no está en el catálogo.',
+      pagina: '',
+      admin: req.session.admin
+    });
   }
 
   res.render('camiseta', {

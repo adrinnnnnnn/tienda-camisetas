@@ -1,0 +1,14 @@
+/* Página de error: centrada y con un enlace para volver */
+.error {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.error p {
+  margin-bottom: 1.5rem;
+}
+
+/* El botón no ocupa todo el ancho, solo lo que mide su texto */
+.boton-inline {
+  display: inline-block;
+}
