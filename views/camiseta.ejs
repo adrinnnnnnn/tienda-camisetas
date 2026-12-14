@@ -1,0 +1,34 @@
+<%- include('partials/header') %>
+
+<article class="ficha">
+  <section class="galeria">
+    <img src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %>" class="galeria-principal" id="imagen-principal">
+
+    <div class="galeria-miniaturas" id="miniaturas">
+      <% for (const imagen of camiseta.imagenes) { %>
+        <img src="<%= imagen %>" alt="Vista de <%= camiseta.nombre %>" class="miniatura">
+      <% } %>
+    </div>
+  </section>
+
+  <section class="ficha-info">
+    <h1><%= camiseta.nombre %></h1>
+
+    <% if (camiseta.oferta) { %>
+      <span class="etiqueta-oferta">Oferta</span>
+    <% } %>
+
+    <p class="ficha-precio"><%= camiseta.precio.toFixed(2).replace('.', ',') %> €</p>
+    <p>Talla: <%= camiseta.talla %> · Color: <%= camiseta.color %></p>
+    <p>Estilo: <a href="/estilo/<%= camiseta.estilo %>"><%= camiseta.estilo %></a></p>
+
+    <h2>Descripción</h2>
+    <div class="ficha-descripcion">
+      <%- camiseta.descripcion %>
+    </div>
+  </section>
+</article>
+
+<script src="/javascripts/galeria.js"></script>
+
+<%- include('partials/footer') %>

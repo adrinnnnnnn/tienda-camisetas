@@ -38,4 +38,21 @@ router.get('/estilo/:estilo', function(req, res, next) {
   });
 });
 
+/* GET ficha de una camiseta (HU4, HU5, HU6, HU7) */
+router.get('/camiseta/:id', function(req, res, next) {
+  var camiseta = db.getById(req.params.id);
+
+  // Si la camiseta no existe, pasamos al 404
+  if (camiseta === null) {
+    return next();
+  }
+
+  res.render('camiseta', {
+    titulo: camiseta.nombre,
+    pagina: camiseta.estilo,
+    admin: req.session.admin,
+    camiseta: camiseta
+  });
+});
+
 module.exports = router;
