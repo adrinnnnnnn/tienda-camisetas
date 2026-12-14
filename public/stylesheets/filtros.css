@@ -15,8 +15,3 @@
   border-radius: var(--border-radius);
   text-transform: capitalize;
 }
-
-/* Con JavaScript el botón no hace falta, pero se deja por si está desactivado */
-.filtro .boton {
-  margin-top: 0;
-}
