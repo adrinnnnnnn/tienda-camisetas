@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %> | CamisetasShop</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <nav class="menu">
+      <a href="/" class="logo">CamisetasShop</a>
+      <ul class="menu-lista">
+        <li><a href="/" class="<%= pagina === 'inicio' ? 'activo' : '' %>">Inicio</a></li>
+        <li><a href="/estilo/casual" class="<%= pagina === 'casual' ? 'activo' : '' %>">Casual</a></li>
+        <li><a href="/estilo/deportiva" class="<%= pagina === 'deportiva' ? 'activo' : '' %>">Deportiva</a></li>
+        <li><a href="/estilo/vintage" class="<%= pagina === 'vintage' ? 'activo' : '' %>">Vintage</a></li>
+        <li><a href="/estilo/urbana" class="<%= pagina === 'urbana' ? 'activo' : '' %>">Urbana</a></li>
+        <li><a href="/sobre-nosotros" class="<%= pagina === 'sobre-nosotros' ? 'activo' : '' %>">Sobre nosotros</a></li>
+        <% if (admin) { %>
+          <li>
+            <form action="/logout" method="POST">
+              <button type="submit" class="boton-enlace">Cerrar sesión</button>
+            </form>
+          </li>
+        <% } else { %>
+          <li><a href="/login" class="<%= pagina === 'login' ? 'activo' : '' %>">Login</a></li>
+        <% } %>
+      </ul>
+    </nav>
+  </header>
+  <main class="contenedor">
