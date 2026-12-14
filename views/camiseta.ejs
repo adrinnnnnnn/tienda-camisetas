@@ -26,6 +26,15 @@
     <div class="ficha-descripcion">
       <%- camiseta.descripcion %>
     </div>
+
+    <% if (admin) { %>
+      <div class="zona-admin">
+        <form action="/camiseta/<%= camiseta.id %>/eliminar" method="POST">
+          <button type="submit" class="boton boton-inline">Eliminar camiseta</button>
+        </form>
+        <p class="zona-admin-nota">Solo visible para el administrador</p>
+      </div>
+    <% } %>
   </section>
 </article>
 

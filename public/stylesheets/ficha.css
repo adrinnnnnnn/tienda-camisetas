@@ -66,6 +66,19 @@
   padding-left: 1.25rem;
 }
 
+/* HU13: zona del administrador con el botón de eliminar */
+.zona-admin {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.zona-admin-nota {
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
 @media (max-width: 700px) {
   .ficha {
     grid-template-columns: 1fr;

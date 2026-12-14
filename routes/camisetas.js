@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 var db = require('../data/jsonStoreSyncCamisetas');
+var requireAdmin = require('../middlewares/requireAdmin');
 
 /* GET listado de un estilo, con filtro opcional por color (HU2, HU3) */
 router.get('/estilo/:estilo', function(req, res, next) {
@@ -63,6 +64,23 @@ router.get('/camiseta/:id', function(req, res, next) {
     admin: req.session.admin,
     camiseta: camiseta
   });
+});
+
+/* POST eliminar una camiseta: solo administrador (HU13, HU14, HU15) */
+router.post('/camiseta/:id/eliminar', requireAdmin, function(req, res, next) {
+  var eliminada = db.remove(req.params.id);
+
+  if (!eliminada) {
+    return res.status(404).render('error', {
+      titulo: 'Camiseta no encontrada',
+      mensaje: 'No se ha podido eliminar: la camiseta no existe.',
+      pagina: '',
+      admin: req.session.admin
+    });
+  }
+
+  // HU14: tras eliminar, vuelve a la página de inicio
+  res.redirect('/');
 });
 
 module.exports = router;
