@@ -16,4 +16,14 @@ router.get('/', function(req, res, next) {
   });
 });
 
+/* GET página sobre nosotros (HU8) */
+router.get('/sobre-nosotros', function(req, res, next) {
+  res.render('nosotros', {
+    titulo: 'Sobre nosotros',
+    pagina: 'sobre-nosotros',
+    admin: req.session.admin
+  });
+});
+
+module.exports = router;
 module.exports = router;

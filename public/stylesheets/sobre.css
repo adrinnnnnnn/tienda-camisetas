@@ -1,0 +1,39 @@
+/* Página sobre nosotros: texto a la izquierda, imagen a la derecha */
+.sobre {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.sobre-imagen {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+}
+
+/* Recuadro con los datos del alumno */
+.autor {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.autor h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.autor p {
+  margin: 0.25rem 0 0;
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  .sobre {
+    grid-template-columns: 1fr;
+  }
+}
