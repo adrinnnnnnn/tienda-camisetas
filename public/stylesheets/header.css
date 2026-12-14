@@ -1,0 +1,68 @@
+header {
+  background-color: var(--background-color-header);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.menu {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Enlaces del menú en fila */
+.menu-lista {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-lista a {
+  color: var(--text-color-soft);
+  text-decoration: none;
+}
+
+/* Enlace de la página actual: subrayado como en el boceto */
+.menu-lista a:hover,
+.menu-lista a.activo {
+  color: var(--text-color-default);
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* El botón de cerrar sesión parece un enlace más */
+.boton-enlace {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--text-color-soft);
+  cursor: pointer;
+}
+
+.boton-enlace:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .menu {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .menu-lista {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+}

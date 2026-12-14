@@ -1,0 +1,68 @@
+/* Cuadrícula de camisetas */
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1.5rem;
+}
+
+/* Tarjeta */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: var(--background-color-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+}
+
+.tarjeta-imagen {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+}
+
+.tarjeta-nombre {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.tarjeta-precio {
+  margin: 0;
+}
+
+.etiqueta-oferta {
+  align-self: flex-start;
+  background-color: var(--background-color-dark);
+  color: var(--text-color-light);
+  font-size: 0.8rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+/* Botón "Ver detalle": siempre abajo de la tarjeta */
+.boton {
+  display: block;
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  background-color: var(--background-color-card);
+  color: var(--text-color-default);
+  border: 1px solid var(--text-color-soft);
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  background-color: var(--background-color-hover);
+}
+
+@media (max-width: 700px) {
+  .cuadricula {
+    grid-template-columns: 1fr;
+  }
+}

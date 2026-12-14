@@ -1,0 +1,10 @@
+footer {
+  background-color: var(--background-color-header);
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  padding: 1rem;
+}
+
+footer p {
+  margin: 0;
+}
