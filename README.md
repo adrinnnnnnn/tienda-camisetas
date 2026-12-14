@@ -4,13 +4,18 @@ Tienda online de camisetas desarrollada con **Node.js, Express y EJS** para el e
 
 - **Aplicación desplegada:** https://tienda-camisetas-lf4v.onrender.com/
 - **Repositorio:** https://github.com/adrinnnnnnn/tienda-camisetas
+- **Vídeo de demostración:** https://youtu.be/QIg4IQZg3dw
 - **Autor:** Adrin · 2DAW · Desarrollo de Interfaces Web · 2026
 
 > Render (plan gratuito) duerme el servicio tras un rato sin visitas: la primera carga puede tardar unos segundos.
 
 ## Evidencia del funcionamiento
 
-La demostración del funcionamiento de la aplicación se entrega en **vídeo**. El enlace al vídeo está en el **archivo de texto (bloc de notas)** adjunto a la entrega.
+La demostración del funcionamiento de la aplicación se entrega en **vídeo**:
+
+**▶ [Ver vídeo de demostración en YouTube](https://youtu.be/QIg4IQZg3dw)**
+
+El enlace también se incluye en el **archivo de texto (bloc de notas)** adjunto a la entrega.
 
 ## Acceso de administrador
 
@@ -68,8 +73,6 @@ La aplicación separa tres capas:
 - **Datos** (`data/jsonStoreSyncCamisetas.js`): único acceso al JSON. No conoce `req`, `res` ni EJS.
 - **Controladores** (`routes/`): leen la petición (`req.params`, `req.query`, `req.body`), llaman a la capa de datos y deciden la respuesta (`res.render`, `res.redirect`, `res.status`).
 - **Vistas** (`views/`): reciben los datos y generan el HTML.
-
-
 
 ## Historias de usuario
 
