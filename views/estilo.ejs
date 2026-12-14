@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<section>
+  <h1>Estilo <%= estilo %></h1>
+
+  <form action="/estilo/<%= estilo %>" method="GET" class="filtro" id="filtro-color">
+    <label for="color">Color:</label>
+    <select name="color" id="color">
+      <option value="">Todos los colores</option>
+      <% for (const color of colores) { %>
+        <option value="<%= color %>" <%= color === colorElegido ? 'selected' : '' %>><%= color %></option>
+      <% } %>
+    </select>
+    <button type="submit" class="boton">Filtrar</button>
+  </form>
+
+  <% if (camisetas.length === 0) { %>
+    <p>No hay camisetas de ese color en este estilo.</p>
+  <% } else { %>
+    <div class="cuadricula">
+      <% for (const camiseta of camisetas) { %>
+        <%- include('partials/tarjeta', { camiseta: camiseta }) %>
+      <% } %>
+    </div>
+  <% } %>
+</section>
+
+<script src="/javascripts/filtro.js"></script>
+
+<%- include('partials/footer') %>
