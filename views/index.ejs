@@ -1,5 +1,12 @@
 <%- include('partials/header') %>
 
-<h1>Camisetas en oferta</h1>
+<section>
+  <h1>Camisetas en oferta</h1>
+  <div class="cuadricula">
+    <% for (const camiseta of camisetas) { %>
+      <%- include('partials/tarjeta', { camiseta: camiseta }) %>
+    <% } %>
+  </div>
+</section>
 
 <%- include('partials/footer') %>
